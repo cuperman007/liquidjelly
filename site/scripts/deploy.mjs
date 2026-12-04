@@ -46,7 +46,7 @@ if (process.env.GITHUB_ACTIONS) console.log(`::add-mask::${widget.secret}`);
 config.vars.TURNSTILE_SITE_KEY = widget.sitekey;
 const production = project.deployment_configs?.production || {};
 await api(projectPath,'PATCH',{
-  deployment_configs:{production:{
+  deployment_configs:{preview:{fail_open:false},production:{
     compatibility_date:config.compatibility_date,
     compatibility_flags:config.compatibility_flags,
     fail_open:false,
