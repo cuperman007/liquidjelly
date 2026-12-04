@@ -31,7 +31,7 @@ for i,chunk in enumerate(re.split(r'\n## \d+\. ',source)[1:]):
   heading,body=section.split('\n',1)
   heading=heading.replace('Mark’s contribution','Our contribution')
   body=body.split('**Homepage excerpt:**')[0].strip()
-  body=body.replace('Mark’s work','Our work').replace('Mark’s 2005–2011 employment','our earlier 2005–2011 employed experience')
+  body=body.replace('Mark’s work','Our work').replace('Mark’s 2005–2011 employment','our 2005–2011 employed experience')
   body=re.sub(r'\b(?:Mark|He)\b', 'We', body)
   body=re.sub(r'\bhe\b', 'we', body)
   sections.append(f'<section class="case-section"><h2>{esc(heading)}</h2>'+''.join('<p>'+esc(p)+'</p>' for p in body.split('\n\n'))+'</section>')
@@ -50,42 +50,42 @@ brands=[
 ('EE','UK Mail customer platform','ee.png'),
 ('BT','UK Mail returns platform','bt.svg'),
 ('Orange','UK Mail customer platform','orange.svg'),
-('Three','Earlier telecom experience','three.png'),
-('Argos','Earlier retail experience','argos.svg'),
-('Aviva','Earlier financial-services experience','aviva.svg'),
-('Nationwide','Earlier financial-services experience','nationwide.svg'),
-('Legal & General','Earlier financial-services experience','legalgeneral.svg'),
-('Co-op Financial Services','Earlier financial-services experience','coop.svg'),
-('Rolls-Royce','Earlier engineering experience','rollsroyce.svg'),
+('Three','telecom experience','three.png'),
+('Argos','retail experience','argos.svg'),
+('Aviva','financial-services experience','aviva.svg'),
+('Nationwide','financial-services experience','nationwide.svg'),
+('Legal & General','financial-services experience','legalgeneral.svg'),
+('Co-op Financial Services','financial-services experience','coop.svg'),
+('Rolls-Royce','engineering experience','rollsroyce.svg'),
 ('Diesel','UK Mail customer platform','diesel.png'),
-('Superdry','Earlier retail experience','superdry.jpg'),
-('Cotswold Outdoor','Earlier retail experience','cotswold.jpg'),
+('Superdry','retail experience','superdry.jpg'),
+('Cotswold Outdoor','retail experience','cotswold.jpg'),
 ('Crimson','Contract projects · health & safety','crimson.svg'),
-('Pin Digital','Earlier employed experience','pindigital.svg')]
+('Pin Digital','employed experience','pindigital.svg')]
 # Keep CV-era names and relationships; use plain type when no matching logo is available.
 extra_brands=[
-('eg Solutions','Employed roles · 2005–2011',None),
-('Wesleyan','Earlier financial-services experience',None),
-('Lafferty International','Earlier financial-services experience',None),
-('UK Mail','Contract roles · 2011–2016',None),
-('iPostParcels','UK Mail ecommerce platform',None),
-('Stewart Grand Prix','Earlier engineering experience',None),
-('Mallock Engineering','Earlier engineering experience',None),
-('ATC Derby','Employed engineering role · 1998–2000',None),
-('ATC Belcan','Earlier engineering experience',None),
-('Rowlands Pharmacy','Pharmacy systems experience',None),
-('Cotswold Group','UK Mail customer platform',None),
-('SuperGroup','UK Mail customer platform',None),
-('NEC Technologies','University work placement',None),
-('Southalls Safety Cloud','Product work through Crimson',None)]
+('eg Solutions','Employed roles · 2005–2011','eg-solutions.jpg'),
+('Wesleyan','financial-services experience','wesleyan.jpg'),
+('Lafferty International','financial-services experience','lafferty.webp'),
+('UK Mail','Contract roles · 2011–2016','ukmail.svg'),
+('iPostParcels','UK Mail ecommerce platform','ipostparcels.jpg'),
+('Stewart Grand Prix','engineering experience','stewart-grand-prix.png'),
+('RML Group','engineering experience','rml-group.png'),
+('Belcan','Employed engineering role · 1998–2000','belcan.jpg'),
+('Rowlands Pharmacy','Pharmacy systems experience','rowlands.jpg'),
+('Cotswold Group','UK Mail customer platform','cotswold-group.jpg'),
+('SuperGroup','UK Mail customer platform','supergroup.png'),
+('NEC Technologies','University work placement','nec.jpg'),
+('Southalls Safety Cloud','Product work through Crimson','safety-cloud.jpg')]
+extra_brands += [('Numark','Pharmacy experience','numark.jpg'),('RiskSolved','Insurance experience','risksolved.jpg')]
 brands+=extra_brands
 brand_lookup={name:(detail,file) for name,detail,file in brands}
 sectors=[
 ('Communications',['O2','Vodafone','EE','BT','Orange','Three']),
-('Finance',['eg Solutions','Aviva','Nationwide','Legal & General','Co-op Financial Services','Wesleyan','Lafferty International']),
+('Finance',['eg Solutions','Aviva','Nationwide','Legal & General','Co-op Financial Services','Wesleyan','Lafferty International','RiskSolved']),
 ('Logistics',['DHL / UK Mail','UK Mail','iPostParcels']),
-('Motorsports / Aerospace',['Rolls-Royce','Stewart Grand Prix','Mallock Engineering','ATC Derby','ATC Belcan']),
-('Healthcare',['PHOENIX Medical Supplies','Rowlands Pharmacy']),
+('Motorsports / Aerospace',['Rolls-Royce','Stewart Grand Prix','RML Group','Belcan']),
+('Healthcare',['PHOENIX Medical Supplies','Rowlands Pharmacy','Numark']),
 ('Retail',['Argos','Diesel','Cotswold Group','SuperGroup']),
 ('Software & Technology',['Crimson','Pin Digital','NEC Technologies','Southalls Safety Cloud'])]
 items=[]
@@ -94,7 +94,7 @@ for sector,names in sectors:
  for name in names:
   detail,file=brand_lookup[name]
   if sector=='Logistics': link='work/parcel-booking.html'
-  elif sector=='Healthcare': link='work/nhs-integration.html'
+  elif sector=='Healthcare' and name!='Numark': link='work/nhs-integration.html'
   elif name=='eg Solutions': link='work/team-leadership.html'
   else: link='sectors.html#'+sector_id
   mark=f'<img src="assets/logos/{file}" alt="" width="150" height="54">' if file else f'<span class="company-wordmark">{esc(name)}</span>'
@@ -113,7 +113,7 @@ home=f'''<main id="main"><section class="hero"><div class="wrap hero-grid"><div>
 <section class="wrap section" id="consultancy"><div class="section-intro"><p class="eyebrow">01 / PRACTICAL AI</p><div><h2>Find a useful<br>starting point.</h2><p>You may have an idea for AI, a process that takes too long, or a team weighing up new tools. Start with the work itself and what needs to improve.</p></div></div><div class="services">{servicehtml}</div></section>
 <section class="engineering" id="development"><div class="wrap engineering-grid"><div><p class="eyebrow">02 / THE ENGINEERING</p><h2>The software around<br>the AI matters.</h2></div><div><p class="lead">Reliable data. Sensible permissions. Systems that work together.</p><p>LiquidJelly combines consultancy with application development, API integration and legacy modernisation. The same conversation can cover the idea, the software around it and how it will be supported.</p><ul class="capabilities"><li>Bespoke business applications</li><li>APIs & system integration</li><li>Legacy modernisation</li><li>Testing & delivery pipelines</li></ul></div></div></section>
 <section class="security" id="security"><div class="wrap security-grid"><div><p class="eyebrow">SECURITY / PRIVACY / CONTROL</p><h2>Your data.<br>Your boundaries.</h2><p class="lead">We help you choose where AI runs, what it can access and what stays under your control.</p><div class="data-boundary" role="img" aria-label="Illustrative private AI architecture: business data and a local model within a controlled environment, with an approved connection to external services"><div class="boundary-label">{icon("shield-check")} YOUR CONTROLLED ENVIRONMENT</div><div class="boundary-nodes"><span>{icon("database")}Business data</span>{icon("arrow-right")}<span>{icon("server")}Local AI</span></div><div class="boundary-gate">{icon("lock-keyhole")} Approved connections only</div><div class="boundary-cloud">{icon("cloud")}External services, when needed</div></div></div><div class="security-points"><article>{icon("server")}<div><h3>Local and private AI</h3><p>We assess tools that run on your own hardware or in a private environment. We check model access, telemetry, updates and external connections, so “local” is a deliberate setup rather than an assumption.</p></div></article><article>{icon("lock-keyhole")}<div><h3>Protect the information you use</h3><p>We design for limited access, appropriate encryption, retention controls and a clear audit trail. We review what providers do with prompts, uploaded files and outputs, including whether they may be used for training.</p></div></article><article>{icon("globe")}<div><h3>Data sovereignty and location</h3><p>We consider where information is stored and processed, who can access it and which jurisdictions apply. Hosting region, support access, subprocessors and international transfers all form part of that decision.</p></div></article><article>{icon("file-check-2")}<div><h3>Regulatory requirements, considered early</h3><p>We work with your security and data-protection teams to address UK GDPR, relevant sector requirements and impact assessments where needed. Local deployment alone does not establish compliance.</p></div></article></div></div></section>
-<section class="wrap section" id="experience"><div class="section-intro"><p class="eyebrow">03 / SELECTED EXPERIENCE</p><div><h2>Built for the work<br>people actually do.</h2><p>Our development experience spans business systems, integration and technical leadership, across contract and earlier employed roles.</p></div></div><div class="selected-work">{casehtml}</div><details class="more-work"><summary>Explore four more projects {icon("chevron-down")}</summary><div>{morehtml}</div></details></section>
+<section class="wrap section" id="experience"><div class="section-intro"><p class="eyebrow">03 / SELECTED EXPERIENCE</p><div><h2>Built for the work<br>people actually do.</h2><p>Our development experience spans business systems, integration and technical leadership, across contract and employed roles.</p></div></div><div class="selected-work">{casehtml}</div><details class="more-work"><summary>Explore four more projects {icon("chevron-down")}</summary><div>{morehtml}</div></details></section>
 <section class="approach"><div class="wrap"><div class="section-intro"><p class="eyebrow">04 / THE APPROACH</p><h2>Start small.<br>Make the next decision<br>with evidence.</h2></div><ol class="steps"><li><h3 class="eyebrow">04 / 01 Understand</h3><p>Agree the problem, the constraints and what a useful result looks like.</p></li><li><h3 class="eyebrow">04 / 02 Prove</h3><p>Test the riskiest assumptions with a focused piece of work.</p></li><li><h3 class="eyebrow">04 / 03 Build</h3><p>Develop and integrate, with regular review and testing.</p></li><li><h3 class="eyebrow">04 / 04 Improve</h3><p>Use feedback and operational evidence to guide what happens next.</p></li></ol></div></section>
 <section class="wrap section about" id="about"><p class="eyebrow">05 / ABOUT LIQUIDJELLY</p><div><h2>Experience, applied.</h2><p class="lead">We bring experience building web applications since 2000 to the opportunities AI creates today.</p><p>Our work spans pharmacy systems, parcel logistics, ecommerce and enterprise applications. We have worked independently, alongside established teams and in technical leadership roles, helping developers adopt new tools and practices.</p><p>That background shapes our approach: understand the business, make considered technical choices and take responsibility for the work.</p></div></section>
 <section class="contact" id="contact"><div class="wrap contact-grid"><div><p class="eyebrow">LET’S TALK</p><h2>What would you<br>like to make easier?</h2></div><div><p>Bring a process, a project or a question about AI. We can talk through the options and work out a sensible first step.</p><p><a class="button" href="contact.html">Talk through your idea ↗</a></p><a href="mailto:hello@liquidjelly.co.uk" class="contact-email">Prefer email? hello@liquidjelly.co.uk ↗</a></div></div></section></main>'''
@@ -123,7 +123,7 @@ print(f'Created homepage and {len(cases)} case study pages in {out}')
 privacy='<main id="main" class="wrap section"><p class="eyebrow">PRIVACY</p><h1>Your enquiry and your data</h1><div class="privacy-copy"><p>LiquidJelly Ltd uses the name, email address, company and message you provide to understand your enquiry and respond to it. We do not add enquiry details to a marketing list.</p><h2>How your enquiry is handled</h2><p>Our website and enquiry service use Cloudflare. Submitted details are stored in a private Cloudflare D1 database and are accessible to authorised administrators. Cloudflare Turnstile checks submissions to help prevent spam and may process technical information about your browser and connection.</p><p>We process enquiries to take steps at your request before entering a contract, or for our legitimate interest in responding to business enquiries. We review enquiry records after 12 months and remove those no longer needed. If we work together, information needed for the engagement may be retained separately.</p><h2>Your choices</h2><p>To request access, correction or deletion, or to ask about how your information is used, email <a href="mailto:hello@liquidjelly.co.uk">hello@liquidjelly.co.uk</a>. You can also raise concerns with the UK Information Commissioner’s Office.</p><p>Please do not submit passwords, confidential customer records or sensitive personal information through this form.</p><a href="contact.html">Return to your enquiry</a></div></main>'
 (out/'privacy.html').write_text(chrome('Enquiry privacy',privacy))
 
-sectorcopy='<main id="main" class="wrap section"><p class="eyebrow">EXPERIENCE BY SECTOR</p><h1>Different industries.<br>Practical engineering.</h1><div class="privacy-copy"><section id="communications"><h2>Communications</h2><p>Our UK Mail project history includes an inter-branch transfer platform for O2, developed between February 2013 and January 2014, with branded variants for Orange, EE and Vodafone. A separate returns portal helped BT customers arrange hardware swap-outs. These were customer platforms delivered through UK Mail.</p><p>Our wider telecoms experience also includes Three.</p></section><section id="finance"><h2>Finance</h2><p>Our earlier experience includes Aviva, Nationwide, Legal &amp; General, Co-op Financial Services, Wesleyan and Lafferty International. These names represent our wider career history, including earlier employed roles, rather than separate current AI consultancy engagements.</p><p><a href="work/team-leadership.html">Explore our technical leadership experience</a></p></section><section id="logistics"><h2>Logistics</h2><p>UK Mail and DHL projects covered parcel booking, labels, payments, tracking, returns and the modernisation of operational software.</p><p><a href="work/parcel-booking.html">Read the parcel-booking case study</a></p></section><section id="motorsports"><h2>Motorsports / Aerospace</h2><p>Our earlier engineering experience includes Rolls-Royce, Stewart Grand Prix, Mallock Engineering and ATC Belcan. These organisations form part of our wider career history; company-specific project dates and outcomes are not presented as verified case studies.</p></section><section id="healthcare"><h2>Healthcare</h2><p>PHOENIX Medical Supplies projects span pharmacy systems, patient safety, branch reporting and integration. NHS and EMIS are integration targets in that work, rather than separate client engagements.</p></section><section id="retail"><h2>Retail</h2><p>The UK Mail inter-branch transfer system was adapted for Cotswold Group, Diesel and SuperGroup. Our wider earlier retail experience includes Argos.</p></section><section id="software-technology"><h2>Software &amp; Technology</h2><p>Our CV includes contract development with Crimson IT Solutions on Southalls Safety Cloud, ecommerce development at Pin Digital from 2003 to 2005, and a university placement with NEC Technologies. These represent different kinds of experience, with the relationship identified on each company card.</p></section><p><a href="contact.html">Talk through your idea</a></p></div></main>'
+sectorcopy='<main id="main" class="wrap section"><p class="eyebrow">EXPERIENCE BY SECTOR</p><h1>Different industries.<br>Practical engineering.</h1><div class="privacy-copy"><section id="communications"><h2>Communications</h2><p>Our UK Mail project history includes an inter-branch transfer platform for O2, developed between February 2013 and January 2014, with branded variants for Orange, EE and Vodafone. A separate returns portal helped BT customers arrange hardware swap-outs. These were customer platforms delivered through UK Mail.</p><p>Our wider telecoms experience also includes Three.</p></section><section id="finance"><h2>Finance</h2><p>Our experience includes Aviva, Nationwide, Legal &amp; General, Co-op Financial Services, Wesleyan, Lafferty International and RiskSolved. These names represent our wider career history, including employed roles, rather than separate current AI consultancy engagements.</p><p><a href="work/team-leadership.html">Explore our technical leadership experience</a></p></section><section id="logistics"><h2>Logistics</h2><p>UK Mail and DHL projects covered parcel booking, labels, payments, tracking, returns and the modernisation of operational software.</p><p><a href="work/parcel-booking.html">Read the parcel-booking case study</a></p></section><section id="motorsports"><h2>Motorsports / Aerospace</h2><p>Our engineering experience includes Rolls-Royce, Stewart Grand Prix, RML Group and Belcan. These organisations form part of our wider career history; company-specific project dates and outcomes are not presented as verified case studies.</p></section><section id="healthcare"><h2>Healthcare</h2><p>PHOENIX Medical Supplies projects span pharmacy systems, patient safety, branch reporting and integration. Our pharmacy experience also includes Numark. NHS and EMIS are integration targets in that work, rather than separate client engagements.</p></section><section id="retail"><h2>Retail</h2><p>The UK Mail inter-branch transfer system was adapted for Cotswold Group, Diesel and SuperGroup. Our wider retail experience includes Argos.</p></section><section id="software-technology"><h2>Software &amp; Technology</h2><p>Our CV includes contract development with Crimson IT Solutions on Southalls Safety Cloud, ecommerce development at Pin Digital from 2003 to 2005, and a university placement with NEC Technologies. These represent different kinds of experience, with the relationship identified on each company card.</p></section><p><a href="contact.html">Talk through your idea</a></p></div></main>'
 (out/'sectors.html').write_text(chrome('Experience by sector',sectorcopy))
 
 contact=f'''<main id="main" class="contact enquiry-page"><div class="wrap contact-grid"><div><p class="eyebrow">LET’S TALK</p><h1>Talk through<br>your idea.</h1><p class="lead">What would you like to make easier?</p><p>Bring a process, a project or a question about AI. Tell us a little about what you have in mind and we’ll work out a sensible first step.</p><a href="mailto:hello@liquidjelly.co.uk" class="contact-email">Prefer email? hello@liquidjelly.co.uk ↗</a></div><div><form id="idea-form" class="idea-form" action="/api/enquiries" method="post"><div class="form-pair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label><label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label></div><label>Company <span>(optional)</span><input name="company" autocomplete="organization" maxlength="150"></label><label>What would you like to explore?<select name="interest" required><option value="">Choose an area</option><option>AI advice & discovery</option><option>Prototypes & feasibility</option><option>AI integration & automation</option><option>Software development</option><option>Something else</option></select></label><label>Tell us a little about your idea<textarea name="message" rows="5" minlength="20" maxlength="5000" required placeholder="What are you trying to improve, and where could we help?"></textarea></label><div class="form-trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div><p class="form-privacy">We’ll use your details to respond to this enquiry. Please leave out passwords, customer records and other sensitive information. <a href="privacy.html">How we handle your data</a>.</p><div id="turnstile-widget"></div><button class="button" type="submit">Send your idea {icon("arrow-right")}</button><p id="form-status" role="status" aria-live="polite"></p><noscript><p>Please enable JavaScript to send this form, or email us below.</p></noscript></form></div></div></main>'''

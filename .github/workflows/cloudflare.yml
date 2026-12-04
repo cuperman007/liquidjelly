@@ -2,7 +2,6 @@ name: LiquidJelly Cloudflare Pages
 on:
   push:
     branches: [cf-pages]
-    paths: ['site/**', '.github/workflows/cloudflare.yml']
   pull_request:
     branches: [cf-pages]
   workflow_dispatch:

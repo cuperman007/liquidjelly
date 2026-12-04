@@ -41,3 +41,37 @@ PHOENIX, DHL/UK Mail, Crimson, Pin Digital, O2, Vodafone, EE, BT, Orange and Die
 Copy describes proposed consultancy work, not a certification or blanket compliance guarantee. Local processing, storage location, access, subprocessors and applicable jurisdiction are treated as separate considerations.
 
 - UK Mail featured-project logo: https://commons.wikimedia.org/wiki/File:UK_Mail_logo2.svg — MillieCoutts, CC BY-SA 4.0. Original SVG retained; CSS greyscale display. Public attribution on credits.html.
+
+- Lafferty: official header logo from https://www.lafferty.com/ — https://l3.tm-web-02.co.uk/lib/image-original-698759.webp (retrieved 4 December 2026). Original retained, displayed in greyscale.
+
+- eg Solutions: user-supplied image, 4 December 2026: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiDQR_YEy5XrAqY-vuQLBTKj2HI_ZErcnUSr6FwdVN7w&s=10 . Original thumbnail retained; displayed in greyscale.
+
+- Stewart Grand Prix: https://commons.wikimedia.org/wiki/File:Stewart_Gran_Prix_logo.png — original 246 × 88 PNG, marked PD-textlogo; historical team mark, retrieved 4 December 2026. Displayed in greyscale.
+
+- iPostParcels: user-supplied image, 4 December 2026: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNVz-dHbJE_SBH7s4KRxWFb7ouUMzh5t2ka_Pl85YTqg&s=10 . Original retained; displayed in greyscale.
+- User confirmed Mallock Engineering should be represented as RML Group, 4 December 2026.
+
+- RML Group: official header logo from https://www.rmlgroup.com/ — https://static.wixstatic.com/media/4ff6e9_95e0eab9341141418a7ae79567f4e4b3~mv2.png (4 December 2026).
+- Safety Cloud 2: user-supplied product logo for Southalls Safety Cloud, 4 December 2026: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1WWeG_SSpNTsZDLrilQxt4koIH7vpOk_zHhRNLSvoDA&s=10 .
+
+## User-supplied company marks — 4 December 2026
+
+Original images retained and displayed in greyscale. Cotswold Outdoor identifies the Cotswold Group card as supplied by the user.
+
+- Rowlands Pharmacy: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSgM_ra5ZphYIDH52io6u1JGIa4liKhV25LETSwgwB4w&s=10
+
+- Numark: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_4SCSI1iyBockgii9MejGe8EzmgrrgPXeiSJhzMztgQ&s=10
+
+- Belcan: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcAfPQalW99JOF_l-VC4hCFwJYqdQMfTlnUyczv2bjcg&s=10
+
+- NEC Technologies: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQGJJUw2UVPmjMUjJeXeZgBFwj0Cs_JB0UkJSUBfqj3g&s=10
+
+- RiskSolved: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnce56AKTml8_nkRTN4pBKlp1wplZaadswPfYyQVdZgw&s=10
+
+- Cotswold Group: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFiYKOTS8fg2q4KKp_O7yjmKrGEzqRpnAC8P3tRm0NCQ&s=10
+
+- Wesleyan: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6q3El1SSSX881_kNc76_G9oFx_ey-DUaa1ekIaqVObg&s=10
+
+SuperGroup initial thumbnail was cropped; replaced with the complete Wikimedia original supplied by the user.
+
+- SuperGroup: https://commons.wikimedia.org/wiki/File:Supergrouplogo.png — original 503 × 90 PNG, marked PD-textlogo, retrieved 4 December 2026.
