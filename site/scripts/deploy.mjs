@@ -10,7 +10,13 @@ async function api(path, method='GET', body, allowMissing=false) {
   });
   if (allowMissing && response.status === 404) return null;
   const data = await response.json();
-  if (!response.ok || !data.success) throw new Error(`Cloudflare ${method} ${path} failed (${response.status}). Check token permissions and account limits.`);
+  if (!response.ok || !data.success) {
+    // Report validation details without printing requests or credential values.
+    let detail = (data.errors || []).map(error => `${error.code}: ${error.message}`).join('; ');
+    const sensitive = [token, ...Object.values(body?.deployment_configs?.production?.env_vars || {}).filter(v=>v.type==='secret_text').map(v=>v.value)];
+    for (const value of sensitive) if (value) detail = detail.split(value).join('[REDACTED]');
+    throw new Error(`Cloudflare ${method} ${path} failed (${response.status}): ${detail}`);
+  }
   return data.result;
 }
 const originalConfig = await readFile('wrangler.jsonc','utf8');
