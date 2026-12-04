@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="190" viewBox="0 0 320 190" fill="none">
+<defs><linearGradient id="route" x1="30" y1="95" x2="290" y2="95" gradientUnits="userSpaceOnUse"><stop stop-color="#7b9bbf"/><stop offset=".55" stop-color="#b0cce9"/><stop offset="1" stop-color="#8ad1ca"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#94b5d3" opacity=".25"/></pattern></defs>
+<rect width="320" height="190" fill="url(#grid)"/>
+<path d="M24 95H58C84 95 76 36 110 36H170C204 36 196 95 230 95H296M24 95H296M24 95H58C84 95 76 154 110 154H170C204 154 196 95 230 95" stroke="url(#route)" stroke-width="1.5"/>
+<path d="M110 36H170M110 154H170" stroke="#9dc7ec" stroke-width="5"/>
+<rect x="114" y="81" width="50" height="28" rx="2" fill="#233f58" stroke="#b2cee7"/>
+<circle cx="24" cy="95" r="5" fill="#a8c3dd"/><circle cx="241" cy="95" r="16" fill="#172d40" stroke="#8ad1ca"/>
+<path d="m234 95 5 5 9-11" stroke="#a3dfd8" stroke-width="2"/><circle cx="296" cy="95" r="4" fill="#8ad1ca"/>
+<path d="M241 119v32h55" stroke="#8ad1ca" opacity=".5" stroke-dasharray="3 4"/>
+</svg>

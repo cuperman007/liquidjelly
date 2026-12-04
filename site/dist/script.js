@@ -38,7 +38,7 @@
   syncMotion();
 
   const header = document.querySelector('.site-header');
-  const links = [...document.querySelectorAll('nav a')];
+  const links = [...document.querySelectorAll('.site-header nav a')];
   const sections = links.map(link => ({link, section: document.getElementById(link.hash.slice(1))})).filter(item => item.section);
   let scheduled = false;
   function updateNavigation() {
@@ -48,7 +48,8 @@
     for (const item of sections) {
       if (item.section.getBoundingClientRect().top <= threshold) current = item;
     }
-    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections.at(-1);
+    // Keep the selected section tied to the viewport rather than forcing About at the footer.
+    if (document.getElementById('contact')?.getBoundingClientRect().top <= threshold) current = null;
     for (const item of sections) {
       if (item === current) item.link.setAttribute('aria-current', 'location');
       else item.link.removeAttribute('aria-current');
@@ -67,7 +68,7 @@
     updateNavigation();
   } else if (/\/contact(?:\.html)?\/?$/.test(location.pathname)) {
     document.querySelector('.nav-contact')?.setAttribute('aria-current', 'location');
-  } else if (location.pathname.includes('/work/')) {
+  } else if (location.pathname.includes('/work/') || /\/sectors(?:\.html)?\/?$/.test(location.pathname)) {
     links.find(link => link.hash === '#experience')?.setAttribute('aria-current', 'location');
   }
 })();

@@ -1,0 +1,25 @@
+LiquidJelly content review — 4 December 2026
+
+Sources reviewed (official consultancy service pages):
+Scott Logic: https://www.scottlogic.com/what-we-do
+Equal Experts: https://www.equalexperts.com/our-services/ai/
+Made Tech: https://www.madetech.com/services/data-and-ai/
+
+Observations:
+Scott Logic connects AI with modernisation, integration and data foundations, explaining how engineering supports adoption.
+Equal Experts distinguishes AI strategy, AI in software delivery and AI features within products, supported by named case studies.
+Made Tech describes concrete tasks such as document analysis and automation alongside data quality, skills and governance.
+
+Editorial decisions for LiquidJelly:
+Keep AI as the lead theme and retain the approved practical-approach headline.
+Explain how we choose between conventional software, automation and AI.
+Distinguish AI-assisted development from AI embedded in a delivered application.
+Make human responsibility tangible: code review, evaluation examples, approval points, exception handling, handover and maintenance ownership.
+Describe prototypes as a decision point, including when to stop, rather than promising success or unsupported speed gains.
+Keep existing case studies grounded in their original software work; do not present them as AI implementations.
+Use original copy; do not borrow competitor slogans, metrics, certifications or claims of scale.
+
+Navigation and design:
+Six homepage navigation labels match their destination H2 headings exactly; Contact opens the separate form page.
+Include Development and Approach in navigation and section selection.
+Use original decision-path artwork, a human-review workflow, blue/teal gradients and quiet line patterns. Keep the logo, company strip and Lucide interface icons.
